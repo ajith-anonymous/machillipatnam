@@ -47,6 +47,7 @@ export default function EmotionButtons({ selected, onSelect }) {
         {emotions.map((emotion, index) => (
           <SectionReveal key={emotion.id} delay={0.15 * (index + 1)}>
             <motion.button
+              whileHover={{ scale: 1.03, y: -2, boxShadow: "0 10px 20px -10px rgba(152, 35, 18, 0.08)" }}
               whileTap={{ scale: 0.97 }}
               onClick={() => onSelect(emotion.id)}
               className={`
@@ -54,7 +55,13 @@ export default function EmotionButtons({ selected, onSelect }) {
                 ${selected === emotion.id ? emotion.activeColor : emotion.color}
               `}
             >
-              <span className="text-2xl">{emotion.emoji}</span>
+              <motion.span 
+                className="text-2xl select-none"
+                whileHover={{ rotate: [0, -15, 15, -15, 0], scale: 1.25 }}
+                transition={{ duration: 0.4 }}
+              >
+                {emotion.emoji}
+              </motion.span>
               <div className="text-left">
                 <p className="font-body font-medium text-[15px] text-deep-green">
                   {emotion.label}

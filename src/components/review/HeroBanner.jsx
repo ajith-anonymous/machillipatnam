@@ -15,13 +15,113 @@ export default function HeroBanner({ onStart }) {
           <div className="w-1.5 h-1.5 rounded-full bg-gold/50" />
           <div className="w-8 h-px bg-gold/40" />
         </div>
+        {/* Floating 3D Logo Display */}
+        <div className="relative flex flex-col items-center justify-center my-6 h-56 w-56 mx-auto">
+          {/* Background decorative plate */}
+          <div className="absolute inset-2 bg-gradient-to-tr from-gold/10 to-transparent rounded-full border border-gold/10 blur-[1px]" />
+          
+          {/* Orbiting element 1 - Steaming Pot */}
+          <motion.div
+            animate={{
+              y: [-12, 12, -12],
+              x: [-10, 10, -10],
+              rotate: [0, 10, 0]
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute top-4 -left-2 text-3xl z-20 pointer-events-none drop-shadow-md select-none"
+          >
+            🍲
+          </motion.div>
 
-        {/* Restaurant Logo Image */}
-        <div className="flex justify-center mb-4 max-w-[240px] mx-auto">
-          <img 
-            src="/logo.png" 
-            alt="Ma Chilli Patnam Logo" 
-            className="w-full h-auto object-contain mix-blend-multiply"
+          {/* Orbiting element 2 - Red Chilli */}
+          <motion.div
+            animate={{
+              y: [10, -10, 10],
+              x: [8, -8, 8],
+              rotate: [0, -15, 0]
+            }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.5
+            }}
+            className="absolute bottom-6 -right-2 text-3xl z-20 pointer-events-none drop-shadow-md select-none"
+          >
+            🌶️
+          </motion.div>
+
+          {/* Orbiting element 3 - Star Anise */}
+          <motion.div
+            animate={{
+              y: [-8, 8, -8],
+              x: [12, -12, 12],
+              rotate: [0, 30, 0]
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1
+            }}
+            className="absolute top-1/2 -right-6 text-xl z-20 pointer-events-none drop-shadow-md select-none"
+          >
+            ⭐
+          </motion.div>
+
+          {/* Orbiting element 4 - Lemon slice */}
+          <motion.div
+            animate={{
+              y: [12, -12, 12],
+              x: [-15, 15, -15],
+              rotate: [0, -20, 0]
+            }}
+            transition={{
+              duration: 5.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.8
+            }}
+            className="absolute -bottom-2 left-6 text-2xl z-20 pointer-events-none drop-shadow-md select-none"
+          >
+            🍋
+          </motion.div>
+
+          {/* Core floating logo container */}
+          <motion.div
+            animate={{
+              y: [0, -12, 0]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="relative z-10 w-44 h-44 flex items-center justify-center"
+          >
+            <img 
+              src="/logo.png" 
+              alt="Ma Chilli Patnam Logo" 
+              className="w-full h-auto object-contain drop-shadow-2xl mix-blend-multiply"
+            />
+          </motion.div>
+
+          {/* Dynamic 3D shadow underneath logo */}
+          <motion.div
+            animate={{
+              scale: [1, 0.85, 1],
+              opacity: [0.35, 0.18, 0.35]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute bottom-4 w-28 h-3 bg-charcoal/30 rounded-full blur-xs z-0 pointer-events-none"
           />
         </div>
 

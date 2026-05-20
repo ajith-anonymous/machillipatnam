@@ -48,6 +48,7 @@ export default function Home() {
     }, 350);
   };
 
+
   const handleFeedbackSubmit = () => {
     // For Needs Improvement, submitting the feedback goes straight to the END (Thank You)
     setCurrentStep(STEPS.END);

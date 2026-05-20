@@ -37,9 +37,13 @@ export default function LeadCaptureForm({ onSuccess, guestName, setGuestName, em
       ? "Needs Improvement"
       : (emotion ? emotion.charAt(0).toUpperCase() + emotion.slice(1) : "Positive");
 
-    const reviewValue = feedbackData
-      ? [feedbackData.issues.join(", "), feedbackData.feedback.trim()].filter(Boolean).join(" - ")
-      : "";
+    const reviewValue = emotion === "loved"
+      ? "Loved it"
+      : emotion === "okay"
+        ? "It was okay"
+        : feedbackData
+          ? [feedbackData.issues.join(", "), feedbackData.feedback.trim()].filter(Boolean).join(" - ")
+          : "";
 
     const dateObj = new Date();
     const formattedTime = `${dateObj.getMonth() + 1}/${dateObj.getDate()}/${dateObj.getFullYear()} ${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
